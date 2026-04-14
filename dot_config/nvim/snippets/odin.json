@@ -1,0 +1,21 @@
+{
+  "Tracking allocator": {
+    "prefix": "track",
+    "body": [
+      "when ODIN_DEBUG {",
+      "\ttrack: mem.Tracking_Allocator",
+      "\tmem.tracking_allocator_init(&track, context.allocator)",
+      "\tcontext.allocator = mem.tracking_allocator(&track)",
+      "\tdefer {",
+      "\t\tif len(track.allocation_map) > 0 {",
+      "\t\t\tfor _, entry in track.allocation_map {",
+      "\t\t\t\tfmt.eprintf(\"%v leaked %v bytes\\n\", entry.location, entry.size)",
+      "\t\t\t}",
+      "\t\t}",
+      "\t\tmem.tracking_allocator_destroy(&track)",
+      "\t}",
+      "}",
+      "$0"
+    ]
+  }
+}
